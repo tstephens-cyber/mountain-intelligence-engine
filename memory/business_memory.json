@@ -1,0 +1,150 @@
+{
+  "organization": {
+    "name": "Northwest Exterminating"
+  },
+  "people": [
+    {
+      "name": "Travis",
+      "role": "Branch Manager",
+      "privileges": [
+        "override_decisions",
+        "assign_tasks"
+      ]
+    },
+    {
+      "name": "Chris",
+      "role": "Service Manager",
+      "privileges": [
+        "accept_tasks"
+      ]
+    },
+    {
+      "name": "Travis",
+      "role": "Branch Manager",
+      "privileges": [
+        "override_decisions",
+        "assign_tasks"
+      ]
+    },
+    {
+      "name": "Chris",
+      "role": "Service Manager",
+      "privileges": [
+        "accept_tasks"
+      ]
+    }
+  ],
+  "business_units": [
+    {
+      "name": "South Phoenix",
+      "type": "Branch",
+      "confidence": 0.95
+    },
+    {
+      "name": "Titan",
+      "type": "Needs Confirmation",
+      "confidence": 0.6
+    }
+  ],
+  "kpis": [],
+  "rules": [],
+  "decisions": [
+    {
+      "title": "Review South Phoenix labor",
+      "reason": "Labor appears above target and may be hurting EBITDA.",
+      "owner_role": "Branch Manager",
+      "priority": "High",
+      "confidence": 0.84,
+      "status": "recommended",
+      "allowed_actions": [
+        "accept",
+        "decline",
+        "modify",
+        "override"
+      ]
+    },
+    {
+      "title": "Review labor pressure",
+      "reason": "Labor is 4.4 points above target.",
+      "owner_role": "Service Manager",
+      "priority": "High",
+      "confidence": 0.88,
+      "status": "recommended",
+      "allowed_actions": [
+        "accept",
+        "decline",
+        "modify",
+        "override"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "title": "Review South Phoenix overtime",
+      "owner_role": "Service Manager",
+      "reason": "Labor pressure may be reducing EBITDA.",
+      "priority": "High",
+      "status": "proposed",
+      "allowed_actions": [
+        "accept",
+        "decline",
+        "modify",
+        "override"
+      ]
+    },
+    {
+      "title": "Review labor pressure",
+      "owner_role": "Service Manager",
+      "reason": "Labor is 4.4 points above target.",
+      "priority": "High",
+      "status": "proposed",
+      "allowed_actions": [
+        "accept",
+        "decline",
+        "modify",
+        "override"
+      ]
+    }
+  ],
+  "lessons": [],
+  "updated_at": "2026-06-29T05:34:17.381841",
+  "observations": [
+    {
+      "type": "financial_signal",
+      "title": "South Phoenix labor pressure",
+      "details": {
+        "business_units": [
+          "South Phoenix",
+          "North Phoenix",
+          "Titan"
+        ],
+        "metric": "labor",
+        "value": 26.4,
+        "target": 22.0
+      },
+      "confidence": 0.88,
+      "created_at": "2026-06-29T05:34:17.380375"
+    }
+  ],
+  "questions": [
+    {
+      "question": "What type of business units are these?",
+      "reason": "I found named business units, but I should not assume they are branches.",
+      "options": [
+        "Branches",
+        "Departments",
+        "Regions",
+        "Companies",
+        "Support Units",
+        "Something else"
+      ],
+      "status": "open"
+    },
+    {
+      "question": "How should I define labor for this business?",
+      "reason": "A metric was found, but I need the business definition before using it for decisions.",
+      "options": [],
+      "status": "open"
+    }
+  ]
+}
